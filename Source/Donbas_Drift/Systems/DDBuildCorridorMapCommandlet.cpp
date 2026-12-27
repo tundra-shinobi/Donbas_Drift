@@ -4,8 +4,9 @@
 #include "Donbas_Drift.h"
 
 #if WITH_EDITOR
+#include "Core/DDGameMode.h"
 #include "Engine/World.h"
-#include "GameFramework/GameModeBase.h"
+#include "EngineUtils.h"
 #include "GameFramework/WorldSettings.h"
 #include "HAL/FileManager.h"
 #include "Misc/PackageName.h"
@@ -13,6 +14,7 @@
 #include "Systems/DDCorridorGreyboxBuilder.h"
 #include "UObject/Package.h"
 #include "UObject/SavePackage.h"
+#include "UObject/UObjectGlobals.h"
 #endif
 
 UDDBuildCorridorMapCommandlet::UDDBuildCorridorMapCommandlet()
@@ -21,7 +23,7 @@ UDDBuildCorridorMapCommandlet::UDDBuildCorridorMapCommandlet()
 	IsEditor = true;
 	IsServer = false;
 	LogToConsole = true;
-	HelpDescription = TEXT("Generates and saves /Game/Maps/L_Corridor_Greybox.umap (M1-02 1x1-km 3-sector greybox).");
+	HelpDescription = TEXT("Generates or updates /Game/Maps/L_Corridor_Greybox.umap (1x1-km 3-sector greybox).");
 }
 
 int32 UDDBuildCorridorMapCommandlet::Main(const FString& /*Params*/)
@@ -35,54 +37,92 @@ int32 UDDBuildCorridorMapCommandlet::Main(const FString& /*Params*/)
 
 	IFileManager::Get().MakeDirectory(*FPaths::GetPath(MapFilePath), true);
 
-	UPackage* MapPackage = CreatePackage(*MapPackageName);
-	if (MapPackage == nullptr)
-	{
-		UE_LOG(LogDonbassDrift, Error, TEXT("DDBuildCorridorMap: Failed to create package '%s'."), *MapPackageName);
-		return 1;
-	}
-	MapPackage->FullyLoad();
+	UPackage* MapPackage = nullptr;
+	UWorld* TargetWorld = nullptr;
+	bool bCreatedFreshWorld = false;
 
-	UWorld* NewWorld = UWorld::CreateWorld(
-		EWorldType::Editor,
-		/*bInformEngineOfWorld=*/false,
-		FName(TEXT("L_Corridor_Greybox")),
-		MapPackage,
-		/*bAddToRoot=*/true,
-		ERHIFeatureLevel::SM6
-	);
-	if (NewWorld == nullptr)
+	if (FPackageName::DoesPackageExist(MapPackageName))
 	{
-		UE_LOG(LogDonbassDrift, Error, TEXT("DDBuildCorridorMap: Failed to create UWorld."));
-		return 1;
-	}
-
-	NewWorld->SetFlags(RF_Public | RF_Standalone);
-
-	// Vorlaeufigen Third-Person-GameMode (UE5 Mannequin) zuweisen, bis M1-03 ADDCharacter liefert
-	if (AWorldSettings* WorldSettings = NewWorld->GetWorldSettings())
-	{
-		if (UClass* TPGameModeClass = LoadClass<AGameModeBase>(
-			nullptr,
-			TEXT("/Game/ThirdPerson/Blueprints/BP_ThirdPersonGameMode.BP_ThirdPersonGameMode_C")))
+		MapPackage = LoadPackage(nullptr, *MapPackageName, LOAD_None);
+		if (MapPackage != nullptr)
 		{
-			WorldSettings->DefaultGameMode = TPGameModeClass;
+			TargetWorld = UWorld::FindWorldInPackage(MapPackage);
 		}
 	}
 
-	FActorSpawnParameters SpawnParams;
-	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	if (TargetWorld != nullptr)
+	{
+		TargetWorld->AddToRoot();
+		if (!TargetWorld->bIsWorldInitialized)
+		{
+			TargetWorld->InitWorld();
+		}
+	}
+	else
+	{
+		MapPackage = CreatePackage(*MapPackageName);
+		if (MapPackage == nullptr)
+		{
+			UE_LOG(LogDonbassDrift, Error, TEXT("DDBuildCorridorMap: Failed to create package '%s'."), *MapPackageName);
+			return 1;
+		}
 
-	ADDCorridorGreyboxBuilder* Builder = NewWorld->SpawnActor<ADDCorridorGreyboxBuilder>(
-		FVector::ZeroVector,
-		FRotator::ZeroRotator,
-		SpawnParams
-	);
+		TargetWorld = UWorld::CreateWorld(
+			EWorldType::Editor,
+			/*bInformEngineOfWorld=*/false,
+			FName(TEXT("L_Corridor_Greybox")),
+			MapPackage,
+			/*bAddToRoot=*/true,
+			ERHIFeatureLevel::SM6
+		);
+		bCreatedFreshWorld = true;
+	}
+
+	if (TargetWorld == nullptr || MapPackage == nullptr)
+	{
+		UE_LOG(LogDonbassDrift, Error, TEXT("DDBuildCorridorMap: Failed to obtain UWorld."));
+		return 1;
+	}
+
+	TargetWorld->SetFlags(RF_Public | RF_Standalone);
+
+	// C++20 ADDGameMode (ADDCharacter + ADDPlayerController) als Standard fuer L_Corridor_Greybox setzen (M1-03)
+	if (AWorldSettings* WorldSettings = TargetWorld->GetWorldSettings())
+	{
+		WorldSettings->DefaultGameMode = ADDGameMode::StaticClass();
+	}
+
+	ADDCorridorGreyboxBuilder* Builder = nullptr;
+	for (TActorIterator<ADDCorridorGreyboxBuilder> It(TargetWorld); It; ++It)
+	{
+		Builder = *It;
+		break;
+	}
+
 	if (Builder == nullptr)
 	{
-		UE_LOG(LogDonbassDrift, Error, TEXT("DDBuildCorridorMap: Failed to spawn ADDCorridorGreyboxBuilder."));
-		NewWorld->RemoveFromRoot();
-		NewWorld->DestroyWorld(false);
+		FActorSpawnParameters SpawnParams;
+		SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+
+		Builder = TargetWorld->SpawnActor<ADDCorridorGreyboxBuilder>(
+			FVector::ZeroVector,
+			FRotator::ZeroRotator,
+			SpawnParams
+		);
+	}
+
+	if (Builder == nullptr)
+	{
+		UE_LOG(LogDonbassDrift, Error, TEXT("DDBuildCorridorMap: Failed to acquire ADDCorridorGreyboxBuilder."));
+		TargetWorld->RemoveFromRoot();
+		if (bCreatedFreshWorld)
+		{
+			TargetWorld->DestroyWorld(false);
+		}
+		else
+		{
+			TargetWorld->CleanupWorld();
+		}
 		return 1;
 	}
 
@@ -98,10 +138,17 @@ int32 UDDBuildCorridorMapCommandlet::Main(const FString& /*Params*/)
 	SaveArgs.bSlowTask = false;
 	SaveArgs.Error = GError;
 
-	const bool bSaved = UPackage::SavePackage(MapPackage, NewWorld, *MapFilePath, SaveArgs);
+	const bool bSaved = UPackage::SavePackage(MapPackage, TargetWorld, *MapFilePath, SaveArgs);
 
-	NewWorld->RemoveFromRoot();
-	NewWorld->DestroyWorld(false);
+	TargetWorld->RemoveFromRoot();
+	if (bCreatedFreshWorld)
+	{
+		TargetWorld->DestroyWorld(false);
+	}
+	else
+	{
+		TargetWorld->CleanupWorld();
+	}
 
 	if (!bSaved || !FPaths::FileExists(MapFilePath))
 	{

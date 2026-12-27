@@ -8,3 +8,6 @@ Key,SourceString
 "UI_STATE_WOUNDED_LIGHT","Verletzt (Blutung)"
 "UI_STATE_WOUNDED_300","300er (Schwer verwundet)"
 "UI_PHONE_APP_MSG","TeleGramm"
+"UI_PROMPT_INTERACT","[E] Interagieren"
+"UI_PROMPT_ENTER_VEHICLE","[E] Einsteigen"
+"UI_PROMPT_EXIT_VEHICLE","[E] Aussteigen"

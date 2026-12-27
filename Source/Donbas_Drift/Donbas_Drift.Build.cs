@@ -34,6 +34,7 @@ public class Donbas_Drift : ModuleRules
 		{
 			PrivateDependencyModuleNames.AddRange(new string[]
 			{
+				"AssetRegistry",
 				"UnrealEd"
 			});
 		}

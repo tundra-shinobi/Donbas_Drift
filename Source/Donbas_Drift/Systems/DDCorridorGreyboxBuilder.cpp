@@ -20,6 +20,7 @@
 #include "Materials/MaterialInterface.h"
 #include "Math/RotationMatrix.h"
 #include "Systems/DDZoneTriggerVolume.h"
+#include "Vehicles/DDVehicleDoorTestPawn.h"
 
 namespace
 {
@@ -586,6 +587,29 @@ void ADDCorridorGreyboxBuilder::BuildSector1Garrison(const FLoadedGreyboxAssets&
 
 	// LKW- & Buchanka-Stellplatz vor dem Depot (M1-04)
 	SpawnBoxOnGround(-36000.0f, 3200.0f, 0.0f, 1600.0f, 1600.0f, 4.0f, Assets.CubeMesh, Assets.MatGroundLight, TEXT("S1_VehicleMotorPool_Pad"), GFolderSector1);
+
+	// M1-03 4-Tuer-Testfahrzeuge (1x frei zugaenglich, 1x mit rechter Seite dicht an der Suedmauer fuer Hindernis-Ausstiegstest)
+	if (UWorld* World = GetWorld())
+	{
+		FActorSpawnParameters VehicleSpawnParams;
+		VehicleSpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+
+		if (ADDVehicleDoorTestPawn* FreeBuchanka = World->SpawnActor<ADDVehicleDoorTestPawn>(
+			FVector(-36400.0f, 1500.0f, 2.0f),
+			FRotator(0.0f, 0.0f, 0.0f),
+			VehicleSpawnParams))
+		{
+			TagAndOrganizeActor(FreeBuchanka, TEXT("S1_Buchanka_4DoorTestPawn"), GFolderSector1);
+		}
+
+		if (ADDVehicleDoorTestPawn* WallBlockedBuchanka = World->SpawnActor<ADDVehicleDoorTestPawn>(
+			FVector(-36800.0f, -5450.0f, 2.0f),
+			FRotator(0.0f, 0.0f, 0.0f),
+			VehicleSpawnParams))
+		{
+			TagAndOrganizeActor(WallBlockedBuchanka, TEXT("S1_Buchanka_WallBlockedDoorTest"), GFolderSector1);
+		}
+	}
 
 	// 3. Feldlazarett-Container ("Doktor" & 300er-Respawn, 12m x 8m x 4m, begehbar)
 	SpawnWalkableBuilding(
