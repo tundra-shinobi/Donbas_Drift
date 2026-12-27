@@ -1,0 +1,10 @@
+Key,SourceString
+"UI_GAME_TITLE","Donbass Drift"
+"UI_STAMP_ZERO","AUF NULL"
+"UI_STAMP_PAID","BEZAHLT"
+"UI_STAMP_SICK","KRANKGESCHRIEBEN"
+"UI_STAMP_CARGO200","GRUZ 200"
+"UI_STATE_HEALTHY","Einsatzfähig"
+"UI_STATE_WOUNDED_LIGHT","Verletzt (Blutung)"
+"UI_STATE_WOUNDED_300","300er (Schwer verwundet)"
+"UI_PHONE_APP_MSG","TeleGramm"

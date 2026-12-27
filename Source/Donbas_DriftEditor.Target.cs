@@ -9,6 +9,7 @@ public class Donbas_DriftEditorTarget : TargetRules
 	{
 		Type = TargetType.Editor;
 		DefaultBuildSettings = BuildSettingsVersion.V8;
+		IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_9;
 
 		ExtraModuleNames.AddRange( new string[] { "Donbas_Drift" } );
 	}
