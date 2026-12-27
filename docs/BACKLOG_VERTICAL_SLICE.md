@@ -23,13 +23,14 @@
   - Deckungs-Blöcke in Sektor 3 haben saubere Brusthöhe für geducktes Schleichen.
   - Zonen-Trigger-Volumes (`Zone_Garrison`, `Zone_DeathRoad`, `Zone_GreyZone`) sind platziert und über C++ abfragbar.
 
-### `M1-03` Third-Person-Controller (Zu Fuß, Deckung, Verletzungs-Basis)
+### `M1-03` Third-Person-Controller (Zu Fuß, Deckung, Verletzungs-Basis) ✅
+- **Status:** Abgeschlossen (`feat/M1-03-character-injury-controller`, Issue `#3`)
 - **Labels:** `M1`, `gameplay`, `character`
 - **Beschreibung:** `ADDCharacter` mit Enhanced Input (Laufen, Sprinten, Ducken, Interagieren `[E]`, Einsteigen/Aussteigen in Fahrzeuge) sowie Basis-Health/Injury-Komponente (`UDDInjuryComponent` mit 3 Zuständen: Gesund, Leicht verletzt/Blutung, Schwer verletzt/„300er“).
 - **Akzeptanzkriterien:**
-  - Flüssiges Umschalten zwischen Gehen, Sprinten und Ducken (Standard UE5 Mannequin).
-  - Verletzungszustand „300er“ deaktiviert Sprint und verlangsamt Bewegung spürbar.
-  - Sauberes Ein- und Aussteigen an beliebigen Fahrzeugtüren.
+  - [x] Flüssiges Umschalten zwischen Gehen, Sprinten und Ducken (Standard UE5 Mannequin).
+  - [x] Verletzungszustand „300er“ deaktiviert Sprint und verlangsamt Bewegung spürbar.
+  - [x] Sauberes Ein- und Aussteigen an beliebigen Fahrzeugtüren.
 
 ### `M1-04` Fahrzeugphysik (Chaos Vehicles): UAZ „Buchanka“ & KamAZ/Ural-LKW
 - **Labels:** `M1`, `vehicles`, `gameplay`
