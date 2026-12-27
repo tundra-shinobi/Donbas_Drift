@@ -20,7 +20,7 @@ Lies gezielt nur die Abschnitte aus diesen Dateien, die für das aktuelle Ticket
 4. **Sicherheit:** Führe niemals destruktive Befehle (`rm -rf`, `git push --force`, `git reset --hard`) ohne ausdrückliche Bestätigung aus. Verändere keine binären `.uasset`- oder `.umap`-Dateien mit Text-Tools – nutze für Editor-Operationen ausschließlich Unreal MCP (falls verbunden) oder gib präzise Blueprint/Editor-Schritte an.
 
 ## 3. Technische Architektur-Pflichten (Ab Tag 1!)
-- **C++20 Kern + Blueprint-Schicht:** Alle Kernsysteme (Verlegungs-Timer, Bestechung & Gier-Spirale, Fraktions-Ruf, EM-Signatur, Drohnen-KI-Basis, Inventar/Versteck, DataTables) gehören in sauberen **C++**-Klassen (`Source/DonbassDrift/`). Blueprints dienen nur für Prototyping-Werte, UI-Layouts (UMG), Sound-Cues und visuelle Verknüpfung.
+- **C++20 Kern + Blueprint-Schicht:** Alle Kernsysteme (Verlegungs-Timer, Bestechung & Gier-Spirale, Fraktions-Ruf, EM-Signatur, Drohnen-KI-Basis, Inventar/Versteck, DataTables) gehören in sauberen **C++**-Klassen (`Source/Donbas_Drift/`). Blueprints dienen nur für Prototyping-Werte, UI-Layouts (UMG), Sound-Cues und visuelle Verknüpfung.
 - **Datengetriebenes Balancing:** Keine hartcodierten Preise, Timer, Drohnen-Spawnraten oder EM-Schwellenwerte im Code. Nutze `UDataTable` / `UDataAsset` (importierbar über CSV/JSON in `Content/Data/`).
 - **Enhanced Input System:** Nutze ausschließlich UE5 Enhanced Input (`UInputAction`, `UInputMappingContext`), kein veraltetes Legacy-Input.
 - **Fahrzeugphysik:** Nutze **Chaos Vehicles** für UAZ-452 „Buchanka“, KamAZ-6×6 / Ural-4320 und den BMP.

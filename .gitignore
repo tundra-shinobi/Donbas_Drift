@@ -3,16 +3,28 @@ Binaries/
 DerivedDataCache/
 Intermediate/
 Saved/
+Saved_*/
 Build/
+Platforms/*/Binaries/
+Platforms/*/Intermediate/
+
+# Local UE5 Developer Assets & Crash Dumps
+Content/Developers/
+crashinfo--*
+
+# Visual Studio / Rider / IDE
 .vs/
 .vscode/
 .idea/
 *.VC.db
+*.VC.opendb
 *.opensdf
 *.opendb
 *.sdf
 *.sln
+*.slnx
 *.suo
+*.pdb
 *.xcodeproj
 *.xcworkspace
 *.log
@@ -30,7 +42,5 @@ Thumbs.db
 desktop.ini
 
 # Antigravity / Local temporary artifacts
-.antigravity/cache/
+.antigravity/
 *.local.json
-
-*.slnx
