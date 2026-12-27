@@ -1,0 +1,36 @@
+# Unreal Engine 5 – Standard .gitignore
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+.vs/
+.vscode/
+.idea/
+*.VC.db
+*.opensdf
+*.opendb
+*.sdf
+*.sln
+*.suo
+*.xcodeproj
+*.xcworkspace
+*.log
+*.tmp
+*.user
+*.pri
+*.pro
+Makefile
+CMakeLists.txt
+compile_commands.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Antigravity / Local temporary artifacts
+.antigravity/cache/
+*.local.json
+
+*.slnx

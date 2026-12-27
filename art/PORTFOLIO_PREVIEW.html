@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DONBASS DRIFT – Concept Art Portfolio &amp; Handoff Guide (v1.0)</title>
+<style>
+  :root {
+    --bg: #16181B;
+    --panel: #1F2328;
+    --border: #323942;
+    --beige: #EAD6B5;
+    --red: #C02828;
+    --olive: #4B543B;
+    --rust: #7A4228;
+    --slate: #43525D;
+    --text: #E6E3DC;
+    --muted: #A7ADB5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(180deg, #1E2227 0%, #16181B 100%);
+    border-bottom: 3px solid var(--red);
+    padding: 36px 24px 28px;
+  }
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  .stamp {
+    display: inline-block;
+    border: 2px solid var(--red);
+    color: var(--red);
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-size: 12px;
+    padding: 3px 10px;
+    transform: rotate(-2deg);
+    margin-bottom: 10px;
+  }
+  h1 { margin: 0 0 8px; font-size: 34px; color: var(--beige); letter-spacing: 1px; }
+  .subtitle { color: var(--muted); max-width: 900px; margin: 0 0 18px; }
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(22, 24, 27, 0.96);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+  }
+  nav .nav-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  nav a {
+    color: var(--beige);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--panel);
+  }
+  nav a:hover { border-color: var(--red); color: #fff; }
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .info-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--olive);
+    border-radius: 6px;
+    padding: 16px 18px;
+  }
+  .info-panel h3 { margin: 0 0 10px; color: var(--beige); font-size: 16px; }
+  .info-panel ul { margin: 0; padding-left: 18px; font-size: 14px; color: #D5D2CA; }
+  .info-panel li { margin-bottom: 6px; }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin: 14px 0 28px;
+  }
+  .swatch {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .swatch-color { height: 42px; }
+  .swatch-meta { padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+  .swatch-meta span { font-family: monospace; color: var(--beige); font-size: 12px; }
+  .swatch-meta small { color: var(--muted); font-size: 11px; }
+  section { margin: 42px 0; }
+  section > h2 {
+    color: var(--beige);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+    font-size: 24px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 26px;
+  }
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .num {
+    background: var(--olive);
+    color: var(--beige);
+    font-weight: 800;
+    font-family: monospace;
+    font-size: 16px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .card-header h3 { margin: 0 0 6px; font-size: 19px; color: #fff; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .badge {
+    background: rgba(75, 84, 59, 0.35);
+    border: 1px solid #6E7B58;
+    color: #DCE6C8;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .badge.warn {
+    background: rgba(192, 40, 40, 0.2);
+    border-color: var(--red);
+    color: #FFB4B4;
+  }
+  .meta-chip {
+    font-size: 12px;
+    color: var(--muted);
+    background: #171A1E;
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .mono { font-family: monospace; }
+  .img-wrap {
+    background: #0E1012;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .img-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .summary { margin: 0 0 16px; font-size: 15px; color: #E4E1DA; }
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .note-box {
+    background: #181B1F;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 15px;
+  }
+  .note-box h4 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--beige);
+  }
+  .note-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: #CFD4DA; }
+  .note-box li { margin-bottom: 5px; }
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0 48px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="stamp">FREIGEGEBEN · HANDOFF v1.0</div>
+    <h1>DONBASS DRIFT – Concept Art Portfolio</h1>
+    <p class="subtitle">Kuratiertes Art- &amp; Design-Referenzpaket für Artists, UI/UX-Designer, Level-Designer und Entwickler. Enthält alle <strong>24 freigegebenen Konzeptgrafiken</strong> im Startstil <strong>Variante B („Ostblock-Retro-Grit“)</strong> inklusive optionalem Upgrade-Ziel <strong>Variante A („Ostblock-Realismus“)</strong>. Klick auf ein Bild öffnet die volle Auflösung.</p>
+  </div>
+</header>
+<nav>
+  <div class="container nav-inner"><a href="#sec-1">1. Art Direction &amp; Moodboards (Zweistufiger Grafik-Pfad B → A)</a><a href="#sec-2">2. Key Art &amp; Marken-Identität</a><a href="#sec-3">3. Charakter-Dossiers (2D-Dialogporträts – Finaler Cast)</a><a href="#sec-4">4. Umgebungs- &amp; Gameplay-Konzepte (5 Zonen + Heist-Sequenzen)</a><a href="#sec-5">5. Fahrzeuge, „Schrott-Customs“ &amp; Ausrüstungs-Kataloge</a><a href="#sec-6">6. UI/UX-Mockups (Hybrid-Ansatz: Bürokratie + Diegetisches Handy)</a></div>
+</nav>
+<main class="container">
+  <div class="rules-grid">
+    <div class="info-panel">
+      <h3>4 Produktionsregeln (Upgrade-Pfad B &rarr; A)</h3>
+      <ul>
+        <li><strong>1:1-Realmaßstab &amp; Standard-Rigs:</strong> Keine Comic-Proportionen; Standard-Humanoid-Skelett (z. B. UE5-Mannequin).</li>
+        <li><strong>PBR-Engine + Stil-Aufsatz:</strong> UE5 / Unity URP; Retro-Grit über austauschbare Material-Instanzen &amp; Post-Processing.</li>
+        <li><strong>4&times;4m-Kitbashing:</strong> Modulare Plattenbauten, Dorfhäuser, Ruinen &amp; Zäune für einfachen Asset-Tausch.</li>
+        <li><strong>2D-Porträts beibehalten:</strong> Spart teures Gesichts-MoCap auch nach einem B&rarr;A-Upgrade.</li>
+      </ul>
+    </div>
+    <div class="info-panel" style="border-left-color: var(--red);">
+      <h3>Switch-Readiness (Real 0 &harr; GTA-Spiegel 1)</h3>
+      <ul>
+        <li><strong>String-Tables:</strong> Orts-, Landes- und Sendernamen nie fest einbrennen (<em>Donezk &harr; Schachtjorsk-Grad</em>).</li>
+        <li><strong>Separate Decal-Layer:</strong> Flaggen, Ortsschilder, Patches &amp; Billboards batch-austauschbar anlegen.</li>
+        <li><strong>Bewusst verworfen:</strong> Keine Isometrie (Var. C), keine homogenen Standard-Gesichter, kein LKW-Verkehr im Niemandsland.</li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="color:var(--beige); margin: 18px 0 8px;">Verbindliche Farbpalette – Variante B („Ostblock-Retro-Grit“)</h3>
+  <div class="swatches"><div class="swatch">
+        <div class="swatch-color" style="background:#EAD6B5"></div>
+        <div class="swatch-meta"><strong>Papier-Beige</strong><span>#EAD6B5</span><small>Akten, Listen, Labels</small></div>
+    </div><div class="swatch">
+        <div class="swatch-color" style="background:#C02828"></div>
+        <div class="swatch-meta"><strong>Stempel-Rot</strong><span>#C02828</span><small>Stempel, Logo, Alarm</small></div>
+    </div><div class="swatch">
+        <div class="swatch-color" style="background:#4B543B"></div>
+        <div class="swatch-meta"><strong>Olivgrün</strong><span>#4B543B</span><small>Uniformen, Militär-KFZ</small></div>
+    </div><div class="swatch">
+        <div class="swatch-color" style="background:#7A4228"></div>
+        <div class="swatch-meta"><strong>Rostbraun</strong><span>#7A4228</span><small>Wracks, Käfige, Schlamm</small></div>
+    </div><div class="swatch">
+        <div class="swatch-color" style="background:#43525D"></div>
+        <div class="swatch-meta"><strong>Schieferblau</strong><span>#43525D</span><small>Himmel, Nebel, Schatten</small></div>
+    </div><div class="swatch">
+        <div class="swatch-color" style="background:#16181B"></div>
+        <div class="swatch-meta"><strong>Anthrazit</strong><span>#16181B</span><small>UI-Basis, Nacht, Dossier</small></div>
+    </div></div>
+  <section id="sec-1"><h2>1. Art Direction &amp; Moodboards (Zweistufiger Grafik-Pfad B → A)</h2>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">01</span>
+            <div>
+              <h3>Moodboard Variante B – Ostblock-Retro-Grit (Verbindlicher Start- &amp; Vertical-Slice-Stil)</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Primärer Produktionsstil (Prototyp &amp; Vertical Slice)</span>
+                <span class="meta-chip">Vertical Slice + Vollproduktion (Basis)</span>
+                <span class="meta-chip mono">images/01_Art_Direction_Moodboards/01_Moodboard_Variante_B_Ostblock_Retro_Grit_STARTSTIL.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/01_Art_Direction_Moodboards/01_Moodboard_Variante_B_Ostblock_Retro_Grit_STARTSTIL.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/01_Art_Direction_Moodboards/01_Moodboard_Variante_B_Ostblock_Retro_Grit_STARTSTIL.jpg" alt="Moodboard Variante B – Ostblock-Retro-Grit (Verbindlicher Start- &amp; Vertical-Slice-Stil)" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Zentraler Stil-Anker für die gesamte Produktion: Kantiges Mid-Poly-3D (PS2-Ära-GTA trifft Shadows of Doubt), malerische raue Texturen, harte Schatten, dezentes VHS-/Bodycam-Korn, bitter-karikierte 2D-Dialogporträts sowie vergilbte Schreibmaschinen-/Stempel-UI im Stil von Papers, Please.</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>Verbindliche 6-Farben-Kernpalette einhalten: Papier-Beige (#EAD6B5), Stempel-Rot (#C02828), Olivgrün (#4B543B), Rostbraun (#7A4228), Schieferblau (#43525D) und Anthrazit (#16181B).</li><li>Variante B muss visuell komplett in sich geschlossen wirken – kein unfertiger Platzhalter-Look, sondern bewusste, eigenständige Indie-Ästhetik.</li><li>Hinweis zum abgebildeten Porträt-Entwurf im Board: Die finalen Gesichter der Figuren befinden sich ausschließlich in Ordner 03_Charaktere_2D_Portraets/.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Stil-Look wird in moderner PBR-Engine (UE5 oder Unity URP) über austauschbare Material-Instanzen und ein Post-Processing-Profil (Korn, Vignette, Kontrast) realisiert.</li><li>VHS-/Stör-Intensität dynamisch an FPV-Drohnen-Distanz und aktiven REW-Störsender koppeln.</li><li>Reale 1:1-Proportionen, 4×4m-Architektur-Raster und Standard-Humanoid-Rigs ab Tag 1 erzwingen.</li></ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">02</span>
+            <div>
+              <h3>Moodboard Variante A – Dreckiger Ostblock-Realismus (Optionales High-Budget-Upgrade)</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Optionales Upgrade-Ziel (Pfad B → A)</span>
+                <span class="meta-chip">Erst ab durchfinanzierter Vollproduktion / Publisher-Deal</span>
+                <span class="meta-chip mono">images/01_Art_Direction_Moodboards/02_Moodboard_Variante_A_Ostblock_Realismus_UPGRADE_ZIEL.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/01_Art_Direction_Moodboards/02_Moodboard_Variante_A_Ostblock_Realismus_UPGRADE_ZIEL.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/01_Art_Direction_Moodboards/02_Moodboard_Variante_A_Ostblock_Realismus_UPGRADE_ZIEL.jpg" alt="Moodboard Variante A – Dreckiger Ostblock-Realismus (Optionales High-Budget-Upgrade)" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Semi-realistischer AA-Referenzlook (GTA IV / S.T.A.L.K.E.R. 2): Nasse, kalte Ostblock-Atmosphäre mit klarer Zonen-Farbcodierung (billiges Neon-Pink/Gelb im Hinterland, Rost/Schlamm auf der Todesstraße) und konsequent diegetischen Cockpit-Instrumenten (Smartphone-Offlinekarte + physischer Piepser-Detektor).</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>Dient als Ziel-Referenz für ein geschlossenes Asset-Upgrade (High-Poly-PBR-Modelle, nasse Asphalt-/Beton-Shader, detailliertes Wetter). Kein schrittweises Mischen mit Variante B (kein Halb-Realismus-Niemandsland).</li><li>Diegetische UI-Ideen aus diesem Board (Minimal-HUD, physischer Piepser, Smartphone-Navigation) werden bereits ab Tag 1 im Hybrid-UI von Variante B genutzt.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Gameplay-Code, Fahrphysik, Drohnen-KI, EM-Signatur, Welt-Layout und 2D-Dialogporträts bleiben beim Wechsel B → A zu 100 % unverändert.</li><li>Wenn dieses Upgrade fest angestrebt wird, ist Unreal Engine 5 (Lumen, Nanite, Chaos Vehicles, UE5-Mannequin) die bevorzugte Engine.</li></ul>
+            </div>
+          </div>
+        </article></section><section id="sec-2"><h2>2. Key Art &amp; Marken-Identität</h2>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">03</span>
+            <div>
+              <h3>Haupt-Key-Art – „Donbass Drift“ (Buchanka, Drohnenkäfig &amp; FPV-Drohne)</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Haupt-Key-Art / Pitch &amp; Steam-Capsule</span>
+                <span class="meta-chip">Pitch-Deck, Storefront, Cover-Referenz</span>
+                <span class="meta-chip mono">images/02_Key_Art/01_Key_Art_Todesstrasse_Buchanka_Drohne.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/02_Key_Art/01_Key_Art_Todesstrasse_Buchanka_Drohne.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/02_Key_Art/01_Key_Art_Todesstrasse_Buchanka_Drohne.jpg" alt="Haupt-Key-Art – „Donbass Drift“ (Buchanka, Drohnenkäfig &amp; FPV-Drohne)" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Ikonische Leit-Szene des Spiels: Verrostete UAZ-452 „Buchanka“ mit aufgeschweißtem Drohnenkäfig auf einer zerschossenen, nebligen Ausfallstraße, flankiert von LKW-Wracks und rauchenden Plattenbauten. Der Protagonist blickt angespannt hinauf zu einer schwebenden FPV-Drohne; markantes rotes Stencil-Logo „DONBASS DRIFT“ links oben.</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>Referenz für Marken-Typografie (abgenutzte rote Schablonen-/Stempel-Schrift) und das sofort lesbare Spielprinzip in einem einzigen Bild.</li><li>Für das Steam-Capsule-Layout sicherstellen, dass Logo-Ebene getrennt von der Illustration exportiert wird.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Switch-Readiness beachten: Der Titel-Layer („DONBASS DRIFT“) muss für einen möglichen Pre-Release-Wechsel auf Variante 1 („UGOLBAS DRIFT“ / „CARGO 500“ / „K.O.N.T.R.A.K.T.N.I.K.“) separat austauschbar bleiben.</li></ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">04</span>
+            <div>
+              <h3>Ensemble-Key-Art-Poster (Vertical Slice &amp; Cast-Übersicht)</h3>
+              <div class="meta-row">
+                <span class="badge warn">FREIGEGEBEN · Mit kleinem Korrekturhinweis (Tolja-Gesicht)</span>
+                <span class="meta-chip">Pitch-Deck, Pressekit, Ladebildschirm-Referenz</span>
+                <span class="meta-chip mono">images/02_Key_Art/02_Key_Art_Ensemble_Poster_Vertical_Slice.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/02_Key_Art/02_Key_Art_Ensemble_Poster_Vertical_Slice.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/02_Key_Art/02_Key_Art_Ensemble_Poster_Vertical_Slice.jpg" alt="Ensemble-Key-Art-Poster (Vertical Slice &amp; Cast-Übersicht)" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Klassische GTA-inspirierte Ensemble-Komposition auf vergilbtem Plakatpapier: Die modifizierte Buchanka rast durch den Schlamm im Zentrum, flankiert von Major „Der Buchhalter“, dem Protagonisten, dem Aufseher, Tolja, dem Kommissar und Swetlana vor brennenden Plattenbauten, Hafenkränen und Suchscheinwerfern.</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>WICHTIGE KORREKTUR FÜR FINAL-ART: Toljas Gesicht (links unten) stammt noch aus einem früheren Entwurf und wirkt zu jung – im finalen Marketing-Asset bitte exakt an das freigegebene Porträt in 03_Charaktere_2D_Portraets/02_Dossier_Gegenspieler_und_Anker.jpg angleichen.</li><li>Major (mit Schirmmütze &amp; Brille), Protagonist, Kommissar, Aufseher und Swetlana entsprechen bereits dem freigegebenen Look.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Eignet sich hervorragend als animierter Parallax-Hintergrund für das Hauptmenü (Ebenen für Himmel/Drohne, Gebäude, Figuren, Fahrzeug und Titel getrennt anlegen).</li></ul>
+            </div>
+          </div>
+        </article></section><section id="sec-3"><h2>3. Charakter-Dossiers (2D-Dialogporträts – Finaler Cast)</h2>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">05</span>
+            <div>
+              <h3>Charakter-Dossier 1: Vertical-Slice-Kernfiguren (Final v3)</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Finale Fassung (v3 – Major mit Mütze &amp; Brille)</span>
+                <span class="meta-chip">Vertical Slice (Must-Have für Meilenstein 3)</span>
+                <span class="meta-chip mono">images/03_Charaktere_2D_Portraets/01_Dossier_Vertical_Slice_Kernfiguren.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/03_Charaktere_2D_Portraets/01_Dossier_Vertical_Slice_Kernfiguren.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/03_Charaktere_2D_Portraets/01_Dossier_Vertical_Slice_Kernfiguren.jpg" alt="Charakter-Dossier 1: Vertical-Slice-Kernfiguren (Final v3)" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Die vier zentralen Gesichter der 1×1-km-Demo in stark unterscheidbarer, bitter-karikierter 2D-Malerei (kein „Geschwister-Look“): Protagonist (verbraucht, Uschanka, Veilchen), Major „Der Buchhalter“ (kühl, rechnend, mit Schirmmütze &amp; Brille), Doktor (erschöpfter, kettenrauchender Feldchirurg im befleckten Kittel) und Dorf-Kontakt (misstrauischer Einheimischer mit schwarzer Pelzmütze).</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>Verbindliche Stil-Referenz für alle künftigen 2D-Porträts: Sichtbarer, rauer Pinselstrich, hohe physiognomische Eigenständigkeit, keine generischen Durchschnittsgesichter.</li><li>Für das Dialogsystem pro Figur 3–4 Gesichtsausdrucks-Varianten anlegen (z. B. Neutral, Misstrauisch/Gierig, Verärgert, Zufrieden/Bestochen).</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Porträts werden als 2D-Sprites (PNG mit Alpha oder Papierkarten-Rahmen) in Dialogboxen und Handy-Anrufen eingeblendet – ersetzt teures 3D-Gesichts-MoCap.</li><li>Major und Doktor sind die beiden Bestechungs-NPCs im Vertical Slice (inkl. Gier-Spirale); der Dorf-Kontakt repräsentiert das Zivilisten-Ruf-/Spitzel-System.</li></ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">06</span>
+            <div>
+              <h3>Charakter-Dossier 2: Haupt-Gegenspieler &amp; Emotionaler Anker (Final v2)</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Finale Fassung (v2 – überarbeiteter Tolja &amp; Swetlana)</span>
+                <span class="meta-chip">Vollproduktion (Mafia-, Offiziers- &amp; Schwarze-Witwe-Questreihen)</span>
+                <span class="meta-chip mono">images/03_Charaktere_2D_Portraets/02_Dossier_Gegenspieler_und_Anker.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/03_Charaktere_2D_Portraets/02_Dossier_Gegenspieler_und_Anker.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/03_Charaktere_2D_Portraets/02_Dossier_Gegenspieler_und_Anker.jpg" alt="Charakter-Dossier 2: Haupt-Gegenspieler &amp; Emotionaler Anker (Final v2)" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Vier kontrastreiche Schlüsselfiguren: Der Kommissar (massiger 90er-Mafia-Statthalter im Anzug über Schutzweste), Der Aufseher (vernarbter, erbarmungsloser MP-Kommandeur der „Grube“), Tolja (realistisch-naiver junger Wehrpflichtiger in Tarnuniform und Feldmütze) sowie Swetlana (die „Schwarze Witwe“, ausschließlich über Handy-Videochat aus dem Nagelstudio präsent).</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>Dies ist die verbindliche, korrigierte Fassung für Tolja (realistisches Rekruten-Alter statt kindlich) und Swetlana (alltagsnahe, schneidend-kalte Ästhetik statt Hochglanz-Model).</li><li>Swetlanas Porträt bleibt konsequent im Smartphone-Videochat-Rahmen (inkl. LIVE-Indikator), da sie das Kriegsgebiet nie physisch betritt.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Swetlanas Videochat-Overlay direkt an das Ingame-Smartphone („TeleGramm“ / abgehörte Sprach- und Videonachrichten) anbinden.</li><li>Der Aufseher ist an die MP-Checkpoints und die Fail-Forward-Mechanik „Grube“ (Stufe 2 Niederlage) gekoppelt.</li></ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">07</span>
+            <div>
+              <h3>Charakter-Dossier 3: „Strangers &amp; Freaks“-Ensemble</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Vollständiges Nebenfiguren-Set</span>
+                <span class="meta-chip">Vollproduktion (Sandbox-Nebenquests, Medien &amp; Heist-Komplizen)</span>
+                <span class="meta-chip mono">images/03_Charaktere_2D_Portraets/03_Dossier_Strangers_and_Freaks.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/03_Charaktere_2D_Portraets/03_Dossier_Strangers_and_Freaks.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/03_Charaktere_2D_Portraets/03_Dossier_Strangers_and_Freaks.jpg" alt="Charakter-Dossier 3: „Strangers &amp; Freaks“-Ensemble" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Sechs überzeichnete, satirische Nebenfiguren im GTA-Geist: Stasik (gefallener Popstar im Glitzerjackett unter übergroßer Schutzweste), Trupp Kim (stoisch-disziplinierter ausländischer Verbündeter), Korsar (cholerischer Söldnerführer), Borya &amp; Kolya (Plünderer-Duo mit ausgebauter Kloschüssel), Taktik-Wanja (selbstverliebter Voenkor mit Smartphone und Patch-Weste) und Clara (lächelnde westliche Propagandistin mit Ansteckmikrofon).</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>Switch-Readiness bei Taktik-Wanja beachten: Kleine Nationalflaggen-Patches auf Uniformen/Westen auf separaten Ebenen halten, damit sie bei Variante 1 („GTA-Spiegel“) durch fiktive Severija-Abzeichen ersetzt werden können.</li><li>Borya &amp; Kolya treten stets im Doppel-Porträt auf, um ihre komische Dynamik zu betonen.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Jede Figur trägt ein eigenes System: Trupp Kim (Tauschhandel/Heist-Komplize), Taktik-Wanja (OpSec-Leaks locken Drohnen/Artillerie an), Clara (Fremdwährung &amp; Potemkin-Drehs), Borya &amp; Kolya (überladene Transporte &amp; Zivilisten-Ruf-Verlust), Korsar (48h-Meuterei-Event).</li></ul>
+            </div>
+          </div>
+        </article></section><section id="sec-4"><h2>4. Umgebungs- &amp; Gameplay-Konzepte (5 Zonen + Heist-Sequenzen)</h2>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">08</span>
+            <div>
+              <h3>Vertical Slice Sektor 1: Garnisons-Vorposten (Morgenappell)</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Vertical Slice Startbereich</span>
+                <span class="meta-chip">Vertical Slice (Meilenstein 1–3)</span>
+                <span class="meta-chip mono">images/04_Zonen_und_Gameplay/01_Zone1_Garnisons_Vorposten_Morgenappell.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/04_Zonen_und_Gameplay/01_Zone1_Garnisons_Vorposten_Morgenappell.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/04_Zonen_und_Gameplay/01_Zone1_Garnisons_Vorposten_Morgenappell.jpg" alt="Vertical Slice Sektor 1: Garnisons-Vorposten (Morgenappell)" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Start-Hub der 1×1-km-Demo („Der Korridor“): Verschlammter Kasernenhof bei grauem Morgenlicht mit bröckelnder Baracke („КАЗАРМА“), hölzernem Aushangbrett für die Einsatzliste, überdachtem Dieseltank-Depot, Feldlazarett-Container mit verblasstem rotem Kreuz, Wachturm, Schranke und angetretenen Soldaten.</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>Klare räumliche Lesbarkeit der vier Kern-Interaktionen innerhalb eines Hofes: Baracke/Major, Einsatzliste, Treibstoff-Depot, Feldlazarett/Doktor.</li><li>Schriftzug „КАЗАРМА“ und Schilder als austauschbare Decals anlegen.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Startpunkt jedes Tageszyklus (Phase 1: Morgenappell &amp; Verlegungs-Timer-Check) sowie Respawn-Ort für Stufe-1-Niederlagen („300er“ im Feldlazarett-Container).</li><li>Minimal-HUD-Referenz: Kompass + physischer „Piepser“-Balken links unten, knappe Munitionsanzeige rechts unten, kontextueller Hinweis links oben.</li></ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">09</span>
+            <div>
+              <h3>Zone 1: Hinterland-Metropole bei Regen &amp; Nacht (Mafia-Club)</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Vollproduktion Zone 1 (Stil Donezk)</span>
+                <span class="meta-chip">Vollproduktion (Mafia- &amp; Verwaltungs-Pfad)</span>
+                <span class="meta-chip mono">images/04_Zonen_und_Gameplay/02_Zone1_Hinterland_Metropole_Mafia_Club_Nacht.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/04_Zonen_und_Gameplay/02_Zone1_Hinterland_Metropole_Mafia_Club_Nacht.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/04_Zonen_und_Gameplay/02_Zone1_Hinterland_Metropole_Mafia_Club_Nacht.jpg" alt="Zone 1: Hinterland-Metropole bei Regen &amp; Nacht (Mafia-Club)" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Kontrastprogramm zur Front: Nasse Plattenbau-Straße bei Nacht mit billigen pinken und gelben Neon-Schildern („КЛУБ“, „БАР“), die sich in Schlagloch-Pfützen spiegeln. Vor der Tür parkt der schwarze gepanzerte SUV des Kommissars neben einem verrosteten Lada, bewacht von zwei Türstehern.</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>Einzige Zone mit starken, gesättigten Neon-Akzenten (Pink/Gelb) als bewusster Kontrast zum grauen Front-Alltag.</li><li>Reflektierende Pfützen-Shader erzeugen selbst bei Mid-Poly-Geometrie extrem hohe Nacht-Atmosphäre.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Geringe Drohnendichte, aber hohe Militärpolizei- und Mafia-Präsenz. Zentraler Knotenpunkt für Geldwäsche, Schwarzmarkt-Deals und Aufträge von „Der Kommissar“.</li></ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">10</span>
+            <div>
+              <h3>Vertical Slice Sektor 2: „Todesstraße“ &amp; Dorfrand (Ural mit Käfig)</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Vertical Slice Kernstrecke</span>
+                <span class="meta-chip">Vertical Slice (Meilenstein 1–3)</span>
+                <span class="meta-chip mono">images/04_Zonen_und_Gameplay/03_Zone2_Todesstrasse_Dorfrand_Ural.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/04_Zonen_und_Gameplay/03_Zone2_Todesstrasse_Dorfrand_Ural.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/04_Zonen_und_Gameplay/03_Zone2_Todesstrasse_Dorfrand_Ural.jpg" alt="Vertical Slice Sektor 2: „Todesstraße“ &amp; Dorfrand (Ural mit Käfig)" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">600-Meter-Testkorridor aus dem Vertical Slice: Ein Ural-4320 mit aufgeschweißtem Drohnenkäfig nähert sich auf einer zerfahrenen Asphaltstraße einem MP-Sandsack-Kontrollpunkt. Links liegen ausgebrannte LKW-Wracks, rechts schließen einfache Holzzäune, Ziegelhäuser und eine offene Hinterhof-Werkstatt („Schrott-Customs light“) an; über den Masten hängen zerfetzte Anti-Drohnen-Netze.</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>Zeigt die perfekte räumliche Verzahnung von Hauptstraße (hohes Drohnen-/MP-Risiko), Dorfhäusern (Ruf-/Spitzel-Gameplay) und Werkstatt-Einfahrt.</li><li>Alle Dorfgebäude und Zäune modular auf 4×4m-Raster aufbauen.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Primäre Teststrecke für Meilenstein 1 („Drive &amp; Survive“): Fahrphysik, 3D-Drohnensurren, MP-Checkpoint-Logik und Zivilisten-Spitzel-Trigger.</li></ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">11</span>
+            <div>
+              <h3>Zone 2: „Todesstraße“ – Zwangsnachschubfahrt im KamAZ-6×6</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Authentisches Logistik-Update (KamAZ als Haupt-LKW)</span>
+                <span class="meta-chip">Vertical Slice &amp; Vollproduktion (Zone 2)</span>
+                <span class="meta-chip mono">images/04_Zonen_und_Gameplay/04_Zone2_Todesstrasse_Nachschubfahrt_KamAZ.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/04_Zonen_und_Gameplay/04_Zone2_Todesstrasse_Nachschubfahrt_KamAZ.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/04_Zonen_und_Gameplay/04_Zone2_Todesstrasse_Nachschubfahrt_KamAZ.jpg" alt="Zone 2: „Todesstraße“ – Zwangsnachschubfahrt im KamAZ-6×6" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Aktualisierte Darstellung der Versorgungsachse mit dem breiteren, realitätsnah verbreiteteren KamAZ-6×6 (Frontlenker mit Plane) als primärem Logistik-LKW im Konvoi. Tiefe Schlammspuren, zerstörte BTR-/PKW-Wracks am Rand, brennende Ruinen im Hintergrund, gespannte Anti-Drohnen-Netze über Strommasten und rot ausschlagender „Piepser“-Alarm.</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>KamAZ muss im Straßenbild von Zone 2 häufiger vorkommen als der Ural und optisch deutlich breiter/kastenförmiger mit flacher Frontkabine wirken.</li><li>Sichtbare Schlamm- und Pfützen-Decals auf aufgerissenem Asphalt als Standard-Material für Zone 2 übernehmen.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Wiederkehrende Zwangsaufgabe („Nachschub-Fahrt“): Spieler kann unterwegs Diesel/Munition abzweigen und im Bericht als Drohnenverlust tarnen.</li><li>Konvoi-Abstands-HUD rechts unten (42 km/h, 95m) als optionales Missions-Widget für Pflichtfahrten.</li></ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">12</span>
+            <div>
+              <h3>Zone 2: Strategische Flussbrücke &amp; parallele Ponton-Überquerung</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Vollproduktion (Zone 2 Engstelle)</span>
+                <span class="meta-chip">Vollproduktion</span>
+                <span class="meta-chip mono">images/04_Zonen_und_Gameplay/05_Zone2_Strategische_Flussbruecke_Stau.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/04_Zonen_und_Gameplay/05_Zone2_Strategische_Flussbruecke_Stau.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/04_Zonen_und_Gameplay/05_Zone2_Strategische_Flussbruecke_Stau.jpg" alt="Zone 2: Strategische Flussbrücke &amp; parallele Ponton-Überquerung" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Kompakt skalierte, hochgradig klaustrophobische Engstelle: Die Buchanka des Spielers steckt mitten im Stoßstange-an-Stoßstange-Stau militärischer Nachschub-LKW vor einer MP-Brückenkontrolle fest. Links quert ein Schützenpanzer eine tiefliegende Pontonbrücke, am jenseitigen Ufer steht eine getarnte Flak-Stellung unter Rauchschwaden.</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>Brücke bewusst kompakt halten (kein kilometerlanger Leerlauf), dafür maximal dicht mit Fahrzeugen, Stacheldraht und Ufer-Deckung inszenieren.</li><li>Starker Stress-Kontrast bei Tacho „1/0 km/h“ und steigender Piepser-Anzeige.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>KI-Stau-System muss Aussteigen zu Fuß und Umgehen/Bestechen der MP erlauben, falls Luftalarm oder Drohnenwarnung mitten auf der Brücke auslöst.</li></ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">13</span>
+            <div>
+              <h3>Zone 3: Überflutetes Delta nach dem Dammbruch (Motorboot)</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Vollproduktion (Post-Dammbruch-Zustand)</span>
+                <span class="meta-chip">Vollproduktion (Zone 3 &amp; Tier-4-Boot-Heist)</span>
+                <span class="meta-chip mono">images/04_Zonen_und_Gameplay/06_Zone3_Ueberflutetes_Delta_Motorboot.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/04_Zonen_und_Gameplay/06_Zone3_Ueberflutetes_Delta_Motorboot.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/04_Zonen_und_Gameplay/06_Zone3_Ueberflutetes_Delta_Motorboot.jpg" alt="Zone 3: Überflutetes Delta nach dem Dammbruch (Motorboot)" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Nach dem Midgame-Event („Der Dammbruch“) dauerhaft überflutete Ortschaft im Stil von Oleschky: Der Protagonist steuert ein rostiges Aluminium-Motorboot beladen mit Kanistern zwischen bis zu den Fenstern versunkenen Dorfhäusern, abgesoffenen LKW, treibenden Fässern, Schilf und schief stehenden Strommasten Richtung nebligem Industriehafen.</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>Eigene Wasser-/Schilf-Farbpalette (trübes Oliv-Blaugrün + heller Flussnebel) für sofortige Orientierung ohne Minimap.</li><li>Zwei Level-Zustände für Zone 3 vorsehen: Trockenes Tiefland (Pre-Event) vs. angehobene Wasser-Plane + Treibgut-Layer (Post-Event).</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Offenes Wasser bietet null Deckung gegen FPV-Drohnen; Navigation zwischen Häuserdächern und Schilf dient als einzige Sichtdeckung.</li><li>Führt direkt zum Küstensektor und dem Tier-4-Patrouillenboot-Heist.</li></ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">14</span>
+            <div>
+              <h3>Vertical Slice Sektor 3: Rand der Grauzone – Industrieruine mit BMP</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Vertical Slice Demo-Finale</span>
+                <span class="meta-chip">Vertical Slice (Meilenstein 3 – Mini-Tier-1-Heist)</span>
+                <span class="meta-chip mono">images/04_Zonen_und_Gameplay/07_Zone4_Grauzone_Industrieruine_BMP.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/04_Zonen_und_Gameplay/07_Zone4_Grauzone_Industrieruine_BMP.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/04_Zonen_und_Gameplay/07_Zone4_Grauzone_Industrieruine_BMP.jpg" alt="Vertical Slice Sektor 3: Rand der Grauzone – Industrieruine mit BMP" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Schleich- und Aufklärungssituation am Rand der Grauzone: Der Spieler kauert hinter gesprengtem Stahlbeton und beobachtet einen abgestellten, mit Drohnenkäfig versehenen Schützenpanzer (BMP) in einem verlassenen Fabrikhof, während über den zerschossenen Plattenbauten eine FPV-Drohne kreist.</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>Sichtlinien und Deckungshöhen (Brusthöhe für geduckte Bewegung) genau wie im Konzept für Stealth-Ansätze auslegen.</li><li>Subtile Bildschirmrand-Rahmen/Korn deuten den erhöhten Gefahrenstatus der Grauzone an.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Der BMP bildet das spielbare Tier-1-Heist-Finale des Vertical Slice (erst Sprit/Batterie organisieren, dann Durchbruch über den schmalen Korridor).</li></ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">15</span>
+            <div>
+              <h3>Zone 4: Vollständig zerstörte Ruinenstadt (Kriegsreferenz-Update)</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Verbindliche Zerstörungs-Referenz für Zone 4</span>
+                <span class="meta-chip">Vollproduktion (Zone 4 – Stil Bachmut / Awdijiwka)</span>
+                <span class="meta-chip mono">images/04_Zonen_und_Gameplay/08_Zone4_Grauzone_Zerstoerte_Ruinenstadt.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/04_Zonen_und_Gameplay/08_Zone4_Grauzone_Zerstoerte_Ruinenstadt.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/04_Zonen_und_Gameplay/08_Zone4_Grauzone_Zerstoerte_Ruinenstadt.jpg" alt="Zone 4: Vollständig zerstörte Ruinenstadt (Kriegsreferenz-Update)" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Realitätsnah überarbeitete Ruinenstadt auf Basis realer Luftaufnahmen: Völlig ausgebrannte, aschgraue fünfstöckige Plattenbau-Skelette ohne Dächer und Fenster, eingestürzte Betondecken mit freiliegendem Bewehrungsstahl, massive Schutthalden, Krater, tote Baumstümpfe, ein verrostetes PKW-Wrack und eine kreisende FPV-Drohne – komplett ohne regulären Verkehr.</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>Deutlich höherer Zerstörungsgrad als am Stadtrand: Monochromes Aschgrau/Rußschwarz dominiert, kaum Vegetation.</li><li>Eingestürzte Betonplatten und Kellerzugänge als entscheidende Deckungs-Inseln gegen Drohnen modellieren.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Hohe FPV-Patrouillendichte, kaum befahrbar (Primär-Gameplay zu Fuß oder mit Motocross-Maschine), High-Risk-Plündern, Keller-Labyrinthe und Propaganda-Drehs.</li></ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">16</span>
+            <div>
+              <h3>Zone 5: Null-Linie / Niemandsland (Erdgraben &amp; Anti-Drohnen-Netz)</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Verbindliche Finale Referenz für Zone 5</span>
+                <span class="meta-chip">Vollproduktion (Zone 5 &amp; „Fleischwolf“-Strafmission)</span>
+                <span class="meta-chip mono">images/04_Zonen_und_Gameplay/09_Zone5_Null_Linie_Niemandsland_Erdgraben.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/04_Zonen_und_Gameplay/09_Zone5_Null_Linie_Niemandsland_Erdgraben.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/04_Zonen_und_Gameplay/09_Zone5_Null_Linie_Niemandsland_Erdgraben.jpg" alt="Zone 5: Null-Linie / Niemandsland (Erdgraben &amp; Anti-Drohnen-Netz)" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Realitätsnahe Neugestaltung der vordersten Frontlinie: Enger, schlammiger, wassergefüllter Erdgraben mit notdürftiger Holzverschalung und Sandsäcken, überspannt von einem durchhängenden dunklen Anti-Drohnen-Netz an groben Baumstämmen. Dahinter öffnet sich ein trostloses Niemandsland aus zersplitterten Kiefern-Stümpfen, Stacheldrahtverhauen, bodennahem Rauch und einer FPV-Drohne – strikt OHNE fahrende Fahrzeuge oder saubere Grenzzäune.</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>ERSETZT alle früheren Front-/Grenzzaun-Entwürfe! Keine Grenzwachtürme, keine glatten Straßen und kein LKW-Verkehr an der Null-Linie.</li><li>Erdwände müssen roh, nass und abrutschend wirken; das gespannte Maschennetz über dem Graben bildet ein unverwechselbares visuelles Leitmotiv.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Schauplatz der „Fleischwolf“-Strafmission (wenn Verlegungs-Timer = 0) sowie der letzten Meter beim Überlaufen.</li><li>Bewegung stark verlangsamt im Schlamm (Ausdauer-Drain), permanente Deckungspflicht bei Drohnensurren.</li></ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">17</span>
+            <div>
+              <h3>Heist-Sequenz: Nächtliche Depot-Infiltration (Tier-2 T-72 Panzer)</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Heist-Phase 2 &amp; 4 (Stealth-Infiltration)</span>
+                <span class="meta-chip">Vollproduktion (Technik-Heist Tier 2)</span>
+                <span class="meta-chip mono">images/04_Zonen_und_Gameplay/10_Heist_Depot_Infiltration_Nacht_T72.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/04_Zonen_und_Gameplay/10_Heist_Depot_Infiltration_Nacht_T72.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/04_Zonen_und_Gameplay/10_Heist_Depot_Infiltration_Nacht_T72.jpg" alt="Heist-Sequenz: Nächtliche Depot-Infiltration (Tier-2 T-72 Panzer)" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Stealth-Gameplay bei Regen und Nacht im militärischen Depot-Ost: Unter einem rostigen Stahldach steht ein betankungsbereiter T-72 Kampfpanzer im Lichtkegel einer einzelnen Lampe, während Suchscheinwerfer von Wachtürmen über den nassen Beton streifen und zwei Wachen mit Taschenlampen patrouillieren.</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>Starkes Kontrastlicht (kaltblaue Suchscheinwerfer-Kegel vs. warme gelbe Werkstattlampe über dem Ziel-Panzer) lenkt den Spielerblick ohne leuchtende UI-Marker.</li><li>Kyrillische Depot-Schilder („ОПАСНО“, „ДЕПО“) auf separaten Decal-Layern halten.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Lichtkegel-Erkennung der Suchscheinwerfer direkt mit der Stealth-KI verknüpfen; Wachen lassen sich über manipulierten Wodka, Bestechung (Schichtpläne) oder Ablenkung umgehen.</li></ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">18</span>
+            <div>
+              <h3>Heist-Sequenz: Sperrposten-Durchbruch im Hinterland / Logistik-Gürtel</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Eskalations- &amp; Fahndungs-Gameplay</span>
+                <span class="meta-chip">Vertical Slice (Eskalation) &amp; Vollproduktion</span>
+                <span class="meta-chip mono">images/04_Zonen_und_Gameplay/11_Heist_Sperrposten_Durchbruch_Buchanka.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/04_Zonen_und_Gameplay/11_Heist_Sperrposten_Durchbruch_Buchanka.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/04_Zonen_und_Gameplay/11_Heist_Sperrposten_Durchbruch_Buchanka.jpg" alt="Heist-Sequenz: Sperrposten-Durchbruch im Hinterland / Logistik-Gürtel" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">GTA-typische Eskalations-Action im Logistik-Gürtel: Die modifizierte, mit Fenstergittern und Stahlplatten verstärkte Buchanka durchbricht bei 84 km/h eine rot-weiße Holzschranke an einem MP-Kontrollpunkt, während ein Militärpolizei-Fahrzeug mit Blaulicht entgegenrast und Sandsack-Posten das Feuer eröffnen.</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>Zeigt die klare Zonen-Abgrenzung: Befestigte Straßensperren mit Schranken und MP-Fahrzeugen gehören in Zone 1/2 (Hinterland &amp; Logistik-Gürtel), NICHT ins Niemandsland.</li><li>Zerstörbare Holzschranken, fliegende Pylonen und Funkenflug sorgen für wuchtiges Fahr-Feedback.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Demonstriert den Übergang zu hoher Fahndungsstufe: Wird der Spieler hier gestoppt statt getötet, greift Fail-Forward Stufe 2 (MP-Straflager „Grube“).</li></ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">19</span>
+            <div>
+              <h3>Heist-Sequenz: Elektronischer Kampf &amp; FPV-Drohnenabwehr (REW/ECM)</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Kernmechanik REW-Störkuppel &amp; Drohnen-Stress</span>
+                <span class="meta-chip">Vertical Slice &amp; Vollproduktion</span>
+                <span class="meta-chip mono">images/04_Zonen_und_Gameplay/12_Heist_Elektronischer_Kampf_Drohnenabwehr.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/04_Zonen_und_Gameplay/12_Heist_Elektronischer_Kampf_Drohnenabwehr.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/04_Zonen_und_Gameplay/12_Heist_Elektronischer_Kampf_Drohnenabwehr.jpg" alt="Heist-Sequenz: Elektronischer Kampf &amp; FPV-Drohnenabwehr (REW/ECM)" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Hochspannungs-Fahrt in der Dämmerung über einen schlammigen Waldweg zwischen Ruinen: Auf dem Dach der Buchanka arbeitet ein montierter REW-/ECM-Störsender (mit dezentem elektronischem Feedback) gegen zwei anfliegende FPV-Kamikaze-Drohnen, während im Hintergrund ein Einschlag detoniert. HUD zeigt „ALARM: DROHNEN“ und ECM-Akkustand (74 %).</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>Hinweis für VFX-Artist: Die elektrischen Blitze über dem Störsender im Konzept dienen als illustratives Feedback für das Briefing – im fertigen Spiel eher dezenter über Kontroll-LEDs, Antennen-Flimmern und Bildschirm-Glitch/Audio-Störung statt Comic-Blitzen umsetzen.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Kern-Tradeoff der REW-Störkuppel: Schützt kurzzeitig vor FPV-Anflügen, entlädt aber die ECM-Batterie rapide (Anzeige rechts unten) und erhöht bei Dauerbetrieb die EM-Signatur für Artillerieaufklärung.</li></ul>
+            </div>
+          </div>
+        </article></section><section id="sec-5"><h2>5. Fahrzeuge, „Schrott-Customs“ &amp; Ausrüstungs-Kataloge</h2>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">20</span>
+            <div>
+              <h3>Asset-Katalog: Fahrzeuge, Waffen &amp; Items (Vertical Slice)</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Verbindliche 3D-Asset-Liste für Vertical Slice</span>
+                <span class="meta-chip">Vertical Slice (Meilenstein 1–3)</span>
+                <span class="meta-chip mono">images/05_Fahrzeuge_und_Props/01_Asset_Katalog_Vertical_Slice_Fahrzeuge_und_Items.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/05_Fahrzeuge_und_Props/01_Asset_Katalog_Vertical_Slice_Fahrzeuge_und_Items.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/05_Fahrzeuge_und_Props/01_Asset_Katalog_Vertical_Slice_Fahrzeuge_und_Items.jpg" alt="Asset-Katalog: Fahrzeuge, Waffen &amp; Items (Vertical Slice)" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Kompakter Produktions-Katalog im Dossier-Stil inklusive verbindlicher Farbpalette: UAZ-452 „Buchanka“ (Serie vs. Upgrade mit Drohnenkäfig), Ural-4320 Versorgungs-LKW sowie 9 Kern-Props (AK-74, doppelläufige Dorfflinte, FPV-Drohne, Drohnen-Detektor „Piepser“, portabler REW-Störsender, Billig-Smartphone, 20L-Kanister, Bolzenschneider, Feldverband).</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>Alle Props als saubere Mid-Poly-Assets mit gemalten Rost-, Abnutzungs- und Klebeband-Details (z. B. blaues Isolierband am AK-Magazin, gesprungenes Handy-Display) umsetzen.</li><li>Hinweis: Für Zone 2 den KamAZ aus dem Technik-Dossier 02 als primären Logistik-LKW ergänzen.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Jedes Item hat eine eindeutige Systemfunktion: Doppelflinte (letzte FPV-Abwehr), Piepser (Frühwarnung + EM-Anzeige), Bolzenschneider (Depot-Zäune), Kanister (Heist-Betankung &amp; Schmuggel), Feldverband (Blutungs-Stopp mit Qualitäts-Twist).</li></ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">21</span>
+            <div>
+              <h3>Technik-Dossier: Erweiterter Fuhrpark inkl. KamAZ (Final v2)</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Finale 5-Fahrzeuge-Referenz (inkl. KamAZ)</span>
+                <span class="meta-chip">Vertical Slice &amp; Vollproduktion</span>
+                <span class="meta-chip mono">images/05_Fahrzeuge_und_Props/02_Technik_Dossier_Heist_Fuhrpark_inkl_KamAZ.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/05_Fahrzeuge_und_Props/02_Technik_Dossier_Heist_Fuhrpark_inkl_KamAZ.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/05_Fahrzeuge_und_Props/02_Technik_Dossier_Heist_Fuhrpark_inkl_KamAZ.jpg" alt="Technik-Dossier: Erweiterter Fuhrpark inkl. KamAZ (Final v2)" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Fünf zentrale Fahrzeug-Archetypen nebeneinander im einheitlichen Retro-Grit-Look: UAZ „Buchanka“ (Fluchtwagen mit Dachkäfig), Ural-4320 („Der Brecher“ mit Front-Sandsäcken und Kabinenschutz), KamAZ (breiterer, schwerer 6×6-Transporter – im Einsatz deutlich verbreiteter als Ural), Lada 2105 (abgerockter Drift-Späher mit Dachgepäckträger) und MT-LB (Ketten-Bergefahrzeug mit komplettem Drohnenkäfig).</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>ERSETZT das frühere 4-Fahrzeuge-Dossier: Der KamAZ-6×6 (Mitte) ist maßgeblich als häufigster Nachschub-LKW zu verwenden – kastenförmige Frontlenker-Kabine, deutlich breiterer Radstand und massivere Silhouette als der Ural.</li><li>Alle Fahrzeuge im exakten 1:1-Realmaßstab bauen, damit ein späterer Mesh-Tausch (B → A) keine Kollisionsboxen bricht.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Klare Fahrphysik-Differenzierung: Lada (wendig/unauffällig, 0 Panzerung), Buchanka (Allrounder + Tuning-Basis), KamAZ/Ural (riesiger Stauraum für Schmuggel, träge), MT-LB (geländegängig/schwer, hoher Spritverbrauch).</li></ul>
+            </div>
+          </div>
+        </article></section><section id="sec-6"><h2>6. UI/UX-Mockups (Hybrid-Ansatz: Bürokratie + Diegetisches Handy)</h2>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">22</span>
+            <div>
+              <h3>UI/UX-Mockup 1: Haptischer Bestechungstisch &amp; Echtzeit-Smartphone</h3>
+              <div class="meta-row">
+                <span class="badge warn">FREIGEGEBEN · Mit Korrekturhinweis (Major-Gesicht aktualisieren)</span>
+                <span class="meta-chip">Vertical Slice (Meilenstein 2 &amp; 3)</span>
+                <span class="meta-chip mono">images/06_UI_UX_Mockups/01_UI_Bestechungstisch_Major_und_Smartphone.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/06_UI_UX_Mockups/01_UI_Bestechungstisch_Major_und_Smartphone.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/06_UI_UX_Mockups/01_UI_Bestechungstisch_Major_und_Smartphone.jpg" alt="UI/UX-Mockup 1: Haptischer Bestechungstisch &amp; Echtzeit-Smartphone" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">First-Person-Interaktion am Schreibtisch von Major „Der Buchhalter“: Vergilbte Einsatzliste mit roten Stempeln („AUF NULL“, „BEZAHLT“), rotes Stempelkissen, Aschenbecher, Wodka-Flasche und Rubel-Bündel zum physischen Hinüberschieben. Rechts hält der Spieler das gesprungene Android-Handy mit Offline-Karte und „TeleGramm“-Benachrichtigung; oben stehen Verlegungs-Timer und Bargeld.</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>WICHTIGE KORREKTUR FÜR IMPLEMENTATION: Das 3D/2D-Gesicht des Majors im Hintergrund stammt noch aus Welle 1 – im Spiel muss hier das finale Gesicht mit Schirmmütze und Brille aus 03_Charaktere_2D_Portraets/01_Dossier_Vertical_Slice_Kernfiguren.jpg erscheinen.</li><li>Haptische Stempel-Animationen („BEZAHLT“-Stempel knallt physisch auf die Liste) und Papierrascheln als zentrales UI-Highlight ausarbeiten.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Dialog-Optionen direkt an die Ökonomie-Tabelle (JSON/DataTable) koppeln: [E] Betrag übergeben, [Q] Feilschen (abhängig von Start-Hintergrund „Der Verschuldete“), [R] Gefallen anbieten (Gier-Spirale).</li><li>Echtzeit-Smartphone pausiert das Spiel außerhalb von Dialogen NICHT und triggert in Grauzone/Null-Linie das EM-Signatur-System.</li></ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">23</span>
+            <div>
+              <h3>UI/UX-Mockup 2: Physische Technik-Heist-Planungstafel im Versteck</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Zentrale Heist-Steuerung</span>
+                <span class="meta-chip">Vollproduktion (vereinfachte Version für Vertical Slice möglich)</span>
+                <span class="meta-chip mono">images/06_UI_UX_Mockups/02_UI_Technik_Heist_Planungstafel.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/06_UI_UX_Mockups/02_UI_Technik_Heist_Planungstafel.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/06_UI_UX_Mockups/02_UI_Technik_Heist_Planungstafel.jpg" alt="UI/UX-Mockup 2: Physische Technik-Heist-Planungstafel im Versteck" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Diegetische Planungs-Pinnwand im Keller-Versteck: Ausdrucke der ausgespähten Zieltechnik (T-72 Panzer im Depot 2, Mi-8 Hubschrauber am Flugfeld), rote Fäden zu einer topografischen Minenkarte mit eingezeichneter Durchbruchs-Route sowie eine vergilbte Checkliste mit roten Stempeln für die vier Kern-Setups (SPRIT, CREW, KORRIDOR, SIGNAL → STARTBEREIT). Auf dem Tisch liegen Burner-Phone, Militärfunk, Depotschlüssel und Stempelkissen.</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>Hinweis auf kleinen Typo im Konzeptbild („TELEOGAMM“ auf dem Handy-Display) – in der finalen UI-Textur sauber als „TELEGRAMM“ setzen.</li><li>Abgehakte Setup-Missionen verändern die Tafel visuell (neue Polaroids/Fotos, gestempelte Kästchen, neue rote Fäden).</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Jeder der vier Checklisten-Punkte ist optional mit Risiko-Tradeoff: Startet der Spieler den Durchbruch ohne abgeschlossenes Setup (z. B. ohne CREW oder KORRIDOR), greifen dynamische Komplikationen im Finale (langsameres Fahren, Minengefahr, fehlende IFF-Codes).</li></ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-header">
+            <span class="num">24</span>
+            <div>
+              <h3>UI/UX-Mockup 3: Untergrund-Werkstatt &amp; Fahrzeug-Modifikation („Schrott-Customs“)</h3>
+              <div class="meta-row">
+                <span class="badge">FREIGEGEBEN · Fahrzeug-Upgrade-Interface</span>
+                <span class="meta-chip">Vertical Slice (Drohnenkäfig) &amp; Vollproduktion (volle Palette)</span>
+                <span class="meta-chip mono">images/06_UI_UX_Mockups/03_UI_Untergrund_Werkstatt_Schrott_Customs.jpg · 1344×756 px</span>
+              </div>
+            </div>
+          </div>
+          <div class="img-wrap">
+            <a href="images/06_UI_UX_Mockups/03_UI_Untergrund_Werkstatt_Schrott_Customs.jpg" target="_blank" title="In Originalgröße öffnen">
+              <img src="images/06_UI_UX_Mockups/03_UI_Untergrund_Werkstatt_Schrott_Customs.jpg" alt="UI/UX-Mockup 3: Untergrund-Werkstatt &amp; Fahrzeug-Modifikation („Schrott-Customs“)" loading="lazy" />
+            </a>
+          </div>
+          <p class="summary">Werkstatt-Interface im Retro-Röhrenmonitor- und Papierkarten-Mix für die Hinterhof-Garage: Links Upgrade-Kategorien (Rüstung/Käfig, Antrieb &amp; Reifen, ECM &amp; Elektronik, Treibstoff &amp; Tank, Rammschutz), in der Mitte drehbare 3D-Vorschau der Buchanka mit Callout-Linien, rechts eine angepinnte vergilbte Spezifikationskarte mit Rubel-Preis, Materialkosten und rotem „INSTALLIERT“-Stempel.</p>
+          <div class="notes-grid">
+            <div class="note-box">
+              <h4>Notizen für Designer (2D / 3D / UI / Level)</h4>
+              <ul><li>Kombiniert geschickt den klobigen Retro-Monitor mit dem wiederkehrenden Papier- &amp; Stempel-Motiv.</li><li>Für Vollproduktion um weitere Fahrzeug-Slots (Ural-4320, KamAZ-6×6, Lada 2105, MT-LB) sowie Schmuggel-Umbauten (doppelter Boden) und Überpinseln-Option erweitern.</li></ul>
+            </div>
+            <div class="note-box">
+              <h4>Notizen für Entwickler (Gameplay / Tech-Art / Audio)</h4>
+              <ul><li>Jedes Upgrade greift direkt in Physik- &amp; Systemparameter ein: Drohnenkäfig erhöht Fahrzeugmasse &amp; Sichtbehinderung, fängt aber 1–2 FPV-Treffer ab; ECM-Verstärker erhöht Störreichweite, zieht aber schneller Batterie.</li></ul>
+            </div>
+          </div>
+        </article></section>
+</main>
+<footer>
+  <div class="container">
+    <strong>Donbass Drift – Concept Art Portfolio v1.0</strong> · Vollständige Textversion für Git/Obsidian/Notion in <code>CONCEPT_ART_PORTFOLIO.md</code> · Alle 24 Bilder liegen lokal unter <code>images/</code>.
+  </div>
+</footer>
+</body>
+</html>
