@@ -9,6 +9,7 @@
 
 ADDPlayerController::ADDPlayerController()
 {
+	bAutoManageActiveCameraTarget = false;
 }
 
 void ADDPlayerController::BeginPlay()
@@ -38,6 +39,21 @@ void ADDPlayerController::OnPossess(APawn* InPawn)
 {
 	Super::OnPossess(InPawn);
 	RefreshInputMappingContextForPawn(InPawn);
+
+	if (InPawn != nullptr)
+	{
+		const bool bIsOnFoot = InPawn->IsA<ADDCharacter>();
+		const FRotator AlignedRotation(
+			bIsOnFoot ? 0.0f : DefaultVehicleCameraPitchDegrees,
+			InPawn->GetActorRotation().Yaw,
+			0.0f
+		);
+		SetControlRotation(AlignedRotation);
+
+		const float BlendTime = bHasCompletedInitialPossess ? VehicleCameraBlendTimeSeconds : 0.0f;
+		SetViewTargetWithBlend(InPawn, BlendTime, VTBlend_Cubic, 1.5f, true);
+		bHasCompletedInitialPossess = true;
+	}
 }
 
 void ADDPlayerController::RefreshInputMappingContextForPawn(const APawn* TargetPawn)
@@ -83,9 +99,12 @@ void ADDPlayerController::RefreshInputMappingContextForPawn(const APawn* TargetP
 		{
 			InputSubsystem->RemoveMappingContext(OnFootMappingContext);
 		}
-		if (InVehicleMappingContext != nullptr && !InputSubsystem->HasMappingContext(InVehicleMappingContext))
+		if (InVehicleMappingContext != nullptr)
 		{
-			InputSubsystem->AddMappingContext(InVehicleMappingContext, InVehicleContextPriority);
+			if (!InputSubsystem->HasMappingContext(InVehicleMappingContext))
+			{
+				InputSubsystem->AddMappingContext(InVehicleMappingContext, InVehicleContextPriority);
+			}
 		}
 		else if (OnFootMappingContext != nullptr && !InputSubsystem->HasMappingContext(OnFootMappingContext))
 		{

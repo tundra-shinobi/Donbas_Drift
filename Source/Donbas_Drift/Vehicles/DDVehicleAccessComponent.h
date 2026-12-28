@@ -55,6 +55,12 @@ public:
 	/** Konfiguriert das Standard-4-Tuer-Layout einer UAZ-452 "Buchanka" (1:1-Massstab). */
 	void InitializeDefaultBuchankaDoors();
 
+	/** Konfiguriert das Standard-2-Tuer-Layout einer KamAZ-6x6 / Ural-4320 Frontlenker-Kabine (1:1-Massstab). */
+	void InitializeDefaultKamAZDoors();
+
+	/** Setzt ein beliebiges Tuer-/Sitz-Layout (z. B. aus Fahrzeug-Subklassen oder Blueprints). */
+	void ConfigureDoorSlots(const TArray<FDDVehicleDoorSlot>& InDoorSlots);
+
 	UFUNCTION(BlueprintPure, Category = "Donbass Drift|Vehicle Access")
 	bool HasAvailableDoor() const;
 

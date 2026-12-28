@@ -39,4 +39,15 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Donbass Drift|Input")
 	int32 InVehicleContextPriority = 10;
+
+	/** Dauer des weichen Kamera-Uebergangs beim Ein- und Aussteigen (Sekunden). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Donbass Drift|Camera", meta = (ClampMin = "0.0", ClampMax = "2.0"))
+	float VehicleCameraBlendTimeSeconds = 0.32f;
+
+	/** Leichte Anfangs-Neigung der Fahrzeug-Verfolgerkamera beim Einsteigen (Grad). */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Donbass Drift|Camera")
+	float DefaultVehicleCameraPitchDegrees = -12.0f;
+
+private:
+	bool bHasCompletedInitialPossess = false;
 };

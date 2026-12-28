@@ -10,6 +10,7 @@ public class Donbas_Drift : ModuleRules
 		CppStandard = CppStandardVersion.Cpp20;
 
 		PublicIncludePaths.Add(ModuleDirectory);
+		SetupModulePhysicsSupport(Target);
 
 		PublicDependencyModuleNames.AddRange(new string[]
 		{
