@@ -32,13 +32,14 @@
   - [x] Verletzungszustand „300er“ deaktiviert Sprint und verlangsamt Bewegung spürbar.
   - [x] Sauberes Ein- und Aussteigen an beliebigen Fahrzeugtüren.
 
-### `M1-04` Fahrzeugphysik (Chaos Vehicles): UAZ „Buchanka“ & KamAZ/Ural-LKW
+### `M1-04` Fahrzeugphysik (Chaos Vehicles): UAZ „Buchanka“ & KamAZ/Ural-LKW ✅
+- **Status:** Abgeschlossen (`feat/M1-04-chaos-vehicles`, Issue `#4`)
 - **Labels:** `M1`, `vehicles`, `gameplay`
 - **Beschreibung:** Basis-Fahrzeugklasse `ADDVehicleBase` (Chaos Vehicles) mit Spritverbrauch, Motor an/aus (`[M]`), Scheinwerfern, Kofferraum-Inventar und spürbar unterschiedlichem Fahrverhalten für UAZ-452 „Buchanka“ (agil) vs. KamAZ-6×6 / Ural-4320 (schwer, träge).
 - **Akzeptanzkriterien:**
-  - Beide Fahrzeuge fahren glaubwürdig über unebenes Greybox-Terrain und Schlamm-Zonen.
-  - Motor lässt sich abstellen (reduziert Geräusch- & EM-Signatur für Drohnen-Stealth).
-  - Einsteigen wechselt Kamera und Input-Mapping-Context sauber.
+  - [x] Beide Fahrzeuge fahren glaubwürdig über unebenes Greybox-Terrain und Schlamm-Zonen.
+  - [x] Motor lässt sich abstellen (reduziert Geräusch- & EM-Signatur für Drohnen-Stealth).
+  - [x] Einsteigen wechselt Kamera und Input-Mapping-Context sauber.
 
 ### `M1-05` Erste FPV-Kamikaze-Drohne (KI, 3D-Surren & Deckungslogik)
 - **Labels:** `M1`, `ai`, `audio`, `core-pillar`

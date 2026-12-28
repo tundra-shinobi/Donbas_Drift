@@ -19,8 +19,12 @@
 #include "GameFramework/PlayerStart.h"
 #include "Materials/MaterialInterface.h"
 #include "Math/RotationMatrix.h"
+#include "Misc/PackageName.h"
+#include "PhysicalMaterials/PhysicalMaterial.h"
 #include "Systems/DDZoneTriggerVolume.h"
-#include "Vehicles/DDVehicleDoorTestPawn.h"
+#include "Vehicles/DDMudZoneActor.h"
+#include "Vehicles/DDVehicleBuchanka.h"
+#include "Vehicles/DDVehicleKamAZ.h"
 
 namespace
 {
@@ -151,6 +155,15 @@ bool ADDCorridorGreyboxBuilder::LoadGreyboxAssets(FLoadedGreyboxAssets& OutAsset
 		TEXT("/Game/LevelPrototyping/Materials/MI_PrototypeGrid_TopDark.MI_PrototypeGrid_TopDark")
 	);
 
+	if (FPackageName::DoesPackageExist(TEXT("/Game/Data/Physics/PM_DDAsphalt")))
+	{
+		OutAssets.PhysMatAsphalt = LoadObject<UPhysicalMaterial>(nullptr, TEXT("/Game/Data/Physics/PM_DDAsphalt.PM_DDAsphalt"));
+	}
+	if (FPackageName::DoesPackageExist(TEXT("/Game/Data/Physics/PM_DDMud")))
+	{
+		OutAssets.PhysMatMud = LoadObject<UPhysicalMaterial>(nullptr, TEXT("/Game/Data/Physics/PM_DDMud.PM_DDMud"));
+	}
+
 	return OutAssets.CubeMesh != nullptr;
 }
 
@@ -212,6 +225,13 @@ AActor* ADDCorridorGreyboxBuilder::SpawnBoxCentered(
 			for (int32 MatIdx = 0; MatIdx < NumMats; ++MatIdx)
 			{
 				MeshComp->SetMaterial(MatIdx, Material);
+			}
+		}
+		if (FPackageName::DoesPackageExist(TEXT("/Game/Data/Physics/PM_DDAsphalt")))
+		{
+			if (UPhysicalMaterial* AsphaltPM = LoadObject<UPhysicalMaterial>(nullptr, TEXT("/Game/Data/Physics/PM_DDAsphalt.PM_DDAsphalt")))
+			{
+				MeshComp->SetPhysMaterialOverride(AsphaltPM);
 			}
 		}
 		MeshComp->SetMobility(EComponentMobility::Static);
@@ -585,25 +605,39 @@ void ADDCorridorGreyboxBuilder::BuildSector1Garrison(const FLoadedGreyboxAssets&
 		GFolderSector1
 	);
 
-	// LKW- & Buchanka-Stellplatz vor dem Depot (M1-04)
+	// LKW- & Buchanka-Stellplatz vor dem Depot (M1-04 Chaos Vehicles)
 	SpawnBoxOnGround(-36000.0f, 3200.0f, 0.0f, 1600.0f, 1600.0f, 4.0f, Assets.CubeMesh, Assets.MatGroundLight, TEXT("S1_VehicleMotorPool_Pad"), GFolderSector1);
 
-	// M1-03 4-Tuer-Testfahrzeuge (1x frei zugaenglich, 1x mit rechter Seite dicht an der Suedmauer fuer Hindernis-Ausstiegstest)
+	// M1-04 Fahrbare Chaos-Vehicles im Kasernen-Fuhrpark:
+	// 1) Freie UAZ-452 "Buchanka" (agiler 4x4)
+	// 2) Schwerer KamAZ-6x6 Logistik-LKW vor dem Dieseltank-Depot (6x6 Dreiachser)
+	// 3) Zweite Buchanka dicht an der Westmauer fuer den M1-03/M1-04 Tuer-Hindernis-Ausstiegstest
 	if (UWorld* World = GetWorld())
 	{
 		FActorSpawnParameters VehicleSpawnParams;
 		VehicleSpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 
-		if (ADDVehicleDoorTestPawn* FreeBuchanka = World->SpawnActor<ADDVehicleDoorTestPawn>(
-			FVector(-36400.0f, 1500.0f, 2.0f),
+		const float BuchankaRootZ = GetDefault<ADDVehicleBuchanka>()->GetSpawnRootHeightAboveGroundCm();
+		const float KamAZRootZ = GetDefault<ADDVehicleKamAZ>()->GetSpawnRootHeightAboveGroundCm();
+
+		if (ADDVehicleBuchanka* MotorPoolBuchanka = World->SpawnActor<ADDVehicleBuchanka>(
+			FVector(-36200.0f, 1600.0f, 4.0f + BuchankaRootZ),
 			FRotator(0.0f, 0.0f, 0.0f),
 			VehicleSpawnParams))
 		{
-			TagAndOrganizeActor(FreeBuchanka, TEXT("S1_Buchanka_4DoorTestPawn"), GFolderSector1);
+			TagAndOrganizeActor(MotorPoolBuchanka, TEXT("S1_Buchanka_MotorPool_4x4"), GFolderSector1);
 		}
 
-		if (ADDVehicleDoorTestPawn* WallBlockedBuchanka = World->SpawnActor<ADDVehicleDoorTestPawn>(
-			FVector(-36800.0f, -5450.0f, 2.0f),
+		if (ADDVehicleKamAZ* DepotKamAZ = World->SpawnActor<ADDVehicleKamAZ>(
+			FVector(-35800.0f, 3200.0f, 6.0f + KamAZRootZ),
+			FRotator(0.0f, 0.0f, 0.0f),
+			VehicleSpawnParams))
+		{
+			TagAndOrganizeActor(DepotKamAZ, TEXT("S1_KamAZ6x6_DepotLogistics"), GFolderSector1);
+		}
+
+		if (ADDVehicleBuchanka* WallBlockedBuchanka = World->SpawnActor<ADDVehicleBuchanka>(
+			FVector(-36800.0f, -5445.0f, 4.0f + BuchankaRootZ),
 			FRotator(0.0f, 0.0f, 0.0f),
 			VehicleSpawnParams))
 		{
@@ -826,6 +860,74 @@ void ADDCorridorGreyboxBuilder::BuildSector2DeathRoadAndVillage(const FLoadedGre
 
 	// Loot-Kiste & Feldbett unten im Keller-Versteck (M2-03 Save/Stash-Punkt)
 	SpawnBoxOnGround(6450.0f, 6800.0f, CellarFloorZ, 160.0f, 100.0f, 90.0f, Assets.CubeMesh, Assets.MatGroundLight, TEXT("S2_CellarHideout_SafeStashCrate"), GFolderSector2);
+
+	// 6. M1-04 Unebenes Greybox-Terrain (aufgebrochene Asphalt-Bodenwellen & Feldweg-Spurrillen) + Schlamm-Zonen
+	auto SpawnRoadUndulation = [&](const float CenterX, const float CenterY, const float WidthY, const float CrestHeightCm, const FString& BaseName)
+	{
+		// Sanfte beidseitige 9-Grad-Bodenwelle fuer realistischen Chaos-Federungstest ohne haessliche Kanten-Kollision
+		SpawnBoxCentered(
+			FVector(CenterX - 115.0f, CenterY, 0.5f * CrestHeightCm),
+			FVector(240.0f, WidthY, CrestHeightCm),
+			FRotator(9.0f, 0.0f, 0.0f),
+			Assets.CubeMesh,
+			Assets.MatStructureGray,
+			BaseName + TEXT("_RampUp"),
+			GFolderSector2
+		);
+		SpawnBoxCentered(
+			FVector(CenterX + 115.0f, CenterY, 0.5f * CrestHeightCm),
+			FVector(240.0f, WidthY, CrestHeightCm),
+			FRotator(-9.0f, 0.0f, 0.0f),
+			Assets.CubeMesh,
+			Assets.MatStructureGray,
+			BaseName + TEXT("_RampDown"),
+			GFolderSector2
+		);
+	};
+
+	// Versetzte Granattrichter-Verwerfungen / aufgebrochene Betonplatten auf der Todesstrasse & dem Schmuggelweg
+	SpawnRoadUndulation(-19600.0f, -180.0f, 420.0f, 16.0f, TEXT("S2_UnevenSlab_01_WestLane"));
+	SpawnRoadUndulation(-14800.0f,  190.0f, 420.0f, 18.0f, TEXT("S2_UnevenSlab_02_EastLane"));
+	SpawnRoadUndulation( -8200.0f,    0.0f, 760.0f, 15.0f, TEXT("S2_UnevenSlab_03_FullWidth"));
+	SpawnRoadUndulation( 17600.0f, -160.0f, 440.0f, 18.0f, TEXT("S2_UnevenSlab_04_NorthStretch"));
+	SpawnRoadUndulation( -3600.0f, 9450.0f, 420.0f, 20.0f, TEXT("S2_SmugglerRut_01_Left"));
+	SpawnRoadUndulation( -2800.0f, 9750.0f, 420.0f, 20.0f, TEXT("S2_SmugglerRut_02_Right"));
+
+	if (UWorld* World = GetWorld())
+	{
+		FActorSpawnParameters SpawnParams;
+		SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+
+		// Schlamm-Zone 1: Offroad-Umfahrung westlich des MP-Checkpoints (X = -44m, Y = -19m, 28m x 12m)
+		if (ADDMudZoneActor* CheckpointMud = World->SpawnActor<ADDMudZoneActor>(
+			FVector(-4400.0f, -1900.0f, 0.0f),
+			FRotator::ZeroRotator,
+			SpawnParams))
+		{
+			CheckpointMud->ConfigureMudZone(FVector(2800.0f, 1200.0f, 6.0f), Assets.MatRoadDark, Assets.PhysMatMud);
+			TagAndOrganizeActor(CheckpointMud, TEXT("S2_MudZone_CheckpointBypassWest"), GFolderSector2);
+		}
+
+		// Schlamm-Zone 2: Tiefer Rasputiza-Schlamm auf dem Schmuggel-Hinterweg im Dorf (X = +20m, Y = +96m, 36m x 10m)
+		if (ADDMudZoneActor* SmugglerMud = World->SpawnActor<ADDMudZoneActor>(
+			FVector(2000.0f, 9600.0f, 0.0f),
+			FRotator::ZeroRotator,
+			SpawnParams))
+		{
+			SmugglerMud->ConfigureMudZone(FVector(3600.0f, 1000.0f, 7.0f), Assets.MatRoadDark, Assets.PhysMatMud);
+			TagAndOrganizeActor(SmugglerMud, TEXT("S2_MudZone_SmugglerDetourEast"), GFolderSector2);
+		}
+
+		// Zusaetzliche Buchanka an der Hinterhof-Garage in Sektor 2 fuer schnelle Tests in Dorf/Schlamm
+		const float BuchankaRootZ = GetDefault<ADDVehicleBuchanka>()->GetSpawnRootHeightAboveGroundCm();
+		if (ADDVehicleBuchanka* GarageBuchanka = World->SpawnActor<ADDVehicleBuchanka>(
+			FVector(7800.0f, 5200.0f, 4.0f + BuchankaRootZ),
+			FRotator(0.0f, 0.0f, 0.0f),
+			SpawnParams))
+		{
+			TagAndOrganizeActor(GarageBuchanka, TEXT("S2_Buchanka_BackyardGarage"), GFolderSector2);
+		}
+	}
 }
 
 void ADDCorridorGreyboxBuilder::BuildSector3GreyZoneAndRuins(const FLoadedGreyboxAssets& Assets)
@@ -833,6 +935,21 @@ void ADDCorridorGreyboxBuilder::BuildSector3GreyZoneAndRuins(const FLoadedGreybo
 	// Aufgerissene Zufahrtspur in Sektor 3 & BMP-Fabrikhof (X: +300m .. +432m) - KEINE sauberen Grenzzaeune!
 	SpawnBoxOnGround(36600.0f, 0.0f, 0.0f, 13200.0f, 800.0f, 2.0f, Assets.CubeMesh, Assets.MatRoadDark, TEXT("S3_BrokenFactoryApproach_Track"), GFolderSector3);
 	SpawnBoxOnGround(40400.0f, 0.0f, 0.0f, 4800.0f, 4000.0f, 2.5f, Assets.CubeMesh, Assets.MatRoadDark, TEXT("S3_BMP_FactoryCourtyard"), GFolderSector3);
+
+	// Schlamm-Zone 3: Zerpfluegte Schlamm-Senke am Eingang zur Grauzone / Sektor 3 (X = +316m, Y = 0m, 24m x 11m)
+	if (UWorld* World = GetWorld())
+	{
+		FActorSpawnParameters MudParams;
+		MudParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		if (ADDMudZoneActor* Sector3Mud = World->SpawnActor<ADDMudZoneActor>(
+			FVector(31600.0f, 0.0f, 0.0f),
+			FRotator::ZeroRotator,
+			MudParams))
+		{
+			Sector3Mud->ConfigureMudZone(FVector(2400.0f, 1100.0f, 7.0f), Assets.MatRoadDark, Assets.PhysMatMud);
+			TagAndOrganizeActor(Sector3Mud, TEXT("S3_MudZone_GreyZoneApproach"), GFolderSector3);
+		}
+	}
 
 	// 1. Drei Industrieruinen im 4x4m-Raster
 	// Ruine 1 (Westlich, 24m x 16m, 2-geschossig 8m, mit Zwischendecke auf 4m fuer Drohnenschutz)

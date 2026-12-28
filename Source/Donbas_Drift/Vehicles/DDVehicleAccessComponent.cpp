@@ -45,8 +45,35 @@ void UDDVehicleAccessComponent::InitializeDefaultBuchankaDoors()
 	CargoRear.DoorId = FName(TEXT("Cargo_RearBack"));
 	CargoRear.SeatIndex = 3;
 	CargoRear.LocalEntryOffsetCm = FVector(-285.0f, 0.0f, 0.0f);
-	CargoRear.LocalSeatOffsetCm = FVector(-155.0f, 0.0f, 55.0f);
+	CargoRear.LocalSeatOffsetCm = FVector(-155.0f, 0.0f, -25.0f);
 	DoorSlots.Add(CargoRear);
+}
+
+void UDDVehicleAccessComponent::InitializeDefaultKamAZDoors()
+{
+	DoorSlots.Reset();
+
+	// 1:1 KamAZ-6x6 (7,96m lang x 2,50m breit): 2 hohe Kabinentueren vorne links & rechts
+	FDDVehicleDoorSlot DriverFL;
+	DriverFL.DoorId = FName(TEXT("KamAZ_DriverLeft"));
+	DriverFL.SeatIndex = 0;
+	DriverFL.LocalEntryOffsetCm = FVector(245.0f, -185.0f, 0.0f);
+	DriverFL.LocalSeatOffsetCm = FVector(250.0f, -68.0f, 20.0f);
+	DoorSlots.Add(DriverFL);
+
+	FDDVehicleDoorSlot PassengerFR;
+	PassengerFR.DoorId = FName(TEXT("KamAZ_PassengerRight"));
+	PassengerFR.SeatIndex = 1;
+	PassengerFR.LocalEntryOffsetCm = FVector(245.0f, 185.0f, 0.0f);
+	PassengerFR.LocalSeatOffsetCm = FVector(250.0f, 68.0f, 20.0f);
+	DoorSlots.Add(PassengerFR);
+
+	MaxDoorInteractionDistanceCm = 360.0f;
+}
+
+void UDDVehicleAccessComponent::ConfigureDoorSlots(const TArray<FDDVehicleDoorSlot>& InDoorSlots)
+{
+	DoorSlots = InDoorSlots;
 }
 
 bool UDDVehicleAccessComponent::HasAvailableDoor() const
@@ -260,10 +287,10 @@ bool UDDVehicleAccessComponent::FindSafeExitTransform(
 		const FDDVehicleDoorSlot& Slot = DoorSlots[CandidateIdx];
 		const FVector RawExitXY = VehicleTransform.TransformPosition(Slot.LocalEntryOffsetCm);
 
-		// Bodenhöhe unterhalb der Tür ermitteln
+		// Bodenhöhe unterhalb der Tür ermitteln (ausreichend tief fuer hochbeinige 6x6-LKW auf Gefaelle)
 		FHitResult GroundHit;
-		const FVector TraceStart = RawExitXY + FVector(0.0f, 0.0f, 120.0f);
-		const FVector TraceEnd = RawExitXY - FVector(0.0f, 0.0f, 220.0f);
+		const FVector TraceStart = RawExitXY + FVector(0.0f, 0.0f, 160.0f);
+		const FVector TraceEnd = RawExitXY - FVector(0.0f, 0.0f, 360.0f);
 		float GroundZ = VehicleActor->GetActorLocation().Z;
 		if (World->LineTraceSingleByChannel(GroundHit, TraceStart, TraceEnd, ECC_Visibility, QueryParams))
 		{

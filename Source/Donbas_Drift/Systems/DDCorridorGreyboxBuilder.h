@@ -7,6 +7,7 @@
 #include "DDCorridorGreyboxBuilder.generated.h"
 
 class UMaterialInterface;
+class UPhysicalMaterial;
 class UStaticMesh;
 
 /**
@@ -49,6 +50,8 @@ private:
 		UMaterialInterface* MatGroundLight = nullptr;
 		UMaterialInterface* MatStructureGray = nullptr;
 		UMaterialInterface* MatRoadDark = nullptr;
+		UPhysicalMaterial* PhysMatAsphalt = nullptr;
+		UPhysicalMaterial* PhysMatMud = nullptr;
 	};
 
 	bool LoadGreyboxAssets(FLoadedGreyboxAssets& OutAssets) const;
